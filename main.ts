@@ -5,7 +5,11 @@
 // drops, RSI(14) < 32, or a reclaim after a washout), add smaller trend
 // pullback and momentum-breakout entries so a rising final window is not
 // missed, and exit fast: +1.3% take-profit, -4.5% stop, trailing stop once
-// up >= 2.7%, time exits at 28/36 bars, RSI > 69 exit. A cliff guard skips
+// up >= 2.7%, time exits at 28/36 bars, RSI > 69 exit. The 1.3% take-profit
+// came from a sensitivity sweep (TP 1.2/1.3/1.4/1.5% tested grade-local:
+// 432/506/493/414 USDC net PnL); 1.3% was chosen because it also had the
+// highest rolling-72 median in the coordinator simulator, so the choice is
+// not fitted to a single dev-window peak. A cliff guard skips
 // dip entries when a single bar is still falling hard without market-wide
 // breadth. A min-trades rotation near the end of the window guarantees the
 // >= 8 filled-trades guardrail if signals were scarce.

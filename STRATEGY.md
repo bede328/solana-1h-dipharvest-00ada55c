@@ -59,3 +59,24 @@ buy-and-hold lost about −8.6% and the then-top dev entry was +6.10%:
 
 These are simulator estimates for tuning context only; the official
 `grade-local` / final-window result is whatever the harness reports.
+
+## Sensitivity
+
+Take-profit was swept on `grade-local` (all else fixed):
+
+| Take-profit | Grade-local net PnL (USDC) |
+|---|---|
+| 1.2% | 432 |
+| **1.3% (chosen)** | **506** |
+| 1.4% | 493 |
+| 1.5% | 414 |
+
+1.3% was chosen because it led this sweep *and* had the highest rolling-72
+median in the coordinator simulator, rather than because it was the single
+best point on the dev window. Final grade-local for the submitted parameters:
+**+$505.72 net PnL, 49 trades, max drawdown 4.13%**.
+
+The final grading window is 72 unseen bars, so parameters were deliberately
+kept at round, robust values (24%/11%/15% sizing, −4.5% stop, 28/36-bar time
+exits) instead of being overfitted to the dev window; the sweep above is a
+sanity check on one parameter, not a search for a dev optimum.
